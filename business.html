@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бизнес-пространство</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0EFE9;--sf:#fff;--s2:#E8E6DE;--s3:#DEDCD4;--bd:rgba(0,0,0,.08);--bd2:rgba(0,0,0,.15);--tx:#18180F;--t2:#5A5A50;--t3:#9A9A8E;--pu:#6B63D4;--pl:#EDECFC;--pd:#2E2A8A;--te:#1A9470;--tl:#E0F4ED;--co:#C8522A;--cl:#FAE9E2;--am:#D4920F;--al:#FBF0D8;--bl:#2F7DD4;--bll:#E3EFFC;--pk:#C44D78;--r:12px;--rs:7px;font-family:'Inter',system-ui,sans-serif}
+.dark{--bg:#0D0D0B;--sf:#161614;--s2:#1E1E1C;--s3:#262624;--bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.14);--tx:#F0EFE5;--t2:#7A7A6E;--t3:#3A3A32}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:13px;display:flex;transition:background .2s,color .2s}
+.sb{width:200px;min-width:200px;background:var(--sf);border-right:.5px solid var(--bd);display:flex;flex-direction:column;height:100vh;overflow:hidden;flex-shrink:0}
+.sb-top{padding:.85rem .75rem .7rem;border-bottom:.5px solid var(--bd)}
+.logo{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;color:var(--tx);letter-spacing:-.02em}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--pu);flex-shrink:0}
+.s-date{font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;margin-top:3px}
+.mission-chip{margin-top:.55rem;background:var(--pl);border-radius:var(--rs);padding:.4rem .55rem;cursor:pointer;border:.5px solid rgba(107,99,212,.2);transition:background .12s}
+.mission-chip:hover{background:#DDDCF8}
+.dark .mission-chip{background:#1C1A40}
+.mc-lbl{font-size:9px;color:var(--pu);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:1px}
+.mc-txt{font-size:10px;color:var(--pd);line-height:1.3;font-weight:500}
+.dark .mc-txt{color:#A09CE8}
+.sb-nav{flex:1;padding:.4rem;overflow-y:auto}
+.ng{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;padding:.3rem .3rem .14rem;font-weight:700}
+.ni{display:flex;align-items:center;gap:5px;padding:6px 7px;border-radius:var(--rs);cursor:pointer;font-size:11px;color:var(--t2);margin-bottom:1px;user-select:none;transition:all .1s}
+.ni:hover{background:var(--s2);color:var(--tx)}
+.ni.on{background:var(--pl);color:var(--pd);font-weight:600}
+.dark .ni.on{background:#1C1A40;color:#A09CE8}
+.ni-bd{margin-left:auto;font-size:9px;padding:1px 5px;border-radius:10px;font-weight:700}
+.sb-bot{padding:.4rem;border-top:.5px solid var(--bd);display:flex;gap:4px}
+.sbb{flex:1;font-size:10px;color:var(--t3);background:none;border:.5px solid var(--bd);cursor:pointer;padding:5px;border-radius:var(--rs);font-family:'Inter',sans-serif;transition:all .12s}
+.sbb:hover{background:var(--s2);color:var(--t2)}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{padding:.55rem 1rem;border-bottom:.5px solid var(--bd);display:flex;align-items:center;justify-content:space-between;background:var(--sf);flex-shrink:0;gap:8px}
+.pg-t{font-size:13px;font-weight:700;color:var(--tx);letter-spacing:-.01em}
+.tb-r{display:flex;align-items:center;gap:.3rem;flex-shrink:0}
+.badge{font-size:10px;background:var(--s2);border:.5px solid var(--bd);border-radius:20px;padding:2px 8px;color:var(--t2);font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.content{flex:1;overflow-y:auto;padding:.85rem 1rem}
+.page{display:none}.page.on{display:block}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
+.card{background:var(--sf);border:.5px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.ch{padding:.5rem .85rem;border-bottom:.5px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.ch-t{font-size:11px;font-weight:700;color:var(--tx)}
+.cb{padding:.65rem .85rem}
+.sl{font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin:.7rem 0 .25rem}
+.sl:first-child{margin-top:0}
+.stat{background:var(--s2);border-radius:var(--rs);padding:.5rem .65rem}
+.st-l{font-size:9px;color:var(--t3);margin-bottom:2px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.st-v{font-size:18px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.st-s{font-size:9px;color:var(--t3);margin-top:1px}
+.pbar{height:3px;background:var(--s2);border-radius:2px;overflow:hidden;margin:.22rem 0}
+.pfill{height:100%;border-radius:2px;transition:width .3s}
+.btn{font-size:10px;font-weight:700;padding:4px 12px;border-radius:20px;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:opacity .12s}
+.btn:hover{opacity:.85}
+.btn-pu{background:var(--pu);color:#fff}
+.btn-sm{font-size:9px;padding:3px 9px;border-radius:20px;cursor:pointer;border:.5px solid var(--bd2);background:var(--s2);color:var(--t2);font-family:'Inter',sans-serif}
+.btn-sm:hover{background:var(--pl);color:var(--pd);border-color:rgba(107,99,212,.3)}
+.btn-danger{background:none;border:.5px solid var(--co);color:var(--co);font-size:10px;padding:3px 8px;border-radius:20px;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-danger:hover{background:var(--co);color:#fff}
+.ia{display:flex;gap:5px;margin-top:.38rem}
+.ia input,.ia select{flex:1;font-size:11px;font-family:'Inter',sans-serif;background:var(--s2);border:.5px solid var(--bd);border-radius:var(--rs);color:var(--tx);padding:5px 8px;outline:none}
+.ia input::placeholder{color:var(--t3)}
+.ia input:focus,.ia select:focus{border-color:var(--pu)}
+.ia button{font-size:10px;font-family:'Inter',sans-serif;font-weight:700;border:none;border-radius:var(--rs);padding:5px 11px;cursor:pointer;color:#fff;white-space:nowrap}
+/* TASKS */
+.task-card{background:var(--sf);border:.5px solid var(--bd);border-radius:var(--r);margin-bottom:.5rem;overflow:hidden}
+.task-card:last-child{margin-bottom:0}
+.task-head{padding:.55rem .85rem;display:flex;align-items:flex-start;gap:8px;cursor:pointer;transition:background .1s}
+.task-head:hover{background:var(--s2)}
+.tcb{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--bd2);cursor:pointer;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:var(--sf);transition:all .12s}
+.tcb.on{border-color:var(--ac,var(--pu));background:var(--ac,var(--pu))}
+.tcb.on::after{content:'';display:block;width:6px;height:3.5px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.task-info{flex:1;min-width:0}
+.task-name{font-size:12px;font-weight:500;color:var(--tx);line-height:1.3}
+.task-name.done{color:var(--t3);text-decoration:line-through}
+.task-meta{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
+.tag{font-size:9px;padding:2px 7px;border-radius:20px;font-weight:700;white-space:nowrap}
+.deadline{font-size:9px;color:var(--t3);font-family:'JetBrains Mono',monospace}
+.deadline.overdue{color:var(--co);font-weight:700}
+.deadline.soon{color:var(--am);font-weight:700}
+.task-pct{font-size:10px;font-weight:700;color:var(--t2);font-family:'JetBrains Mono',monospace;flex-shrink:0;min-width:32px;text-align:right}
+.task-body{border-top:.5px solid var(--bd);padding:.5rem .85rem;display:none}
+.task-body.open{display:block}
+.subtask-row{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:.5px solid var(--bd)}
+.subtask-row:last-of-type{border-bottom:none}
+.st-del{background:none;border:none;cursor:pointer;color:var(--t3);font-size:12px;opacity:0;padding:0}
+.subtask-row:hover .st-del{opacity:1}
+.st-del:hover{color:var(--co)}
+.prio-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+/* CALENDAR */
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cdow{font-size:8px;color:var(--t3);text-align:center;padding:3px 0;font-weight:700}
+.cday{border-radius:5px;cursor:pointer;min-height:52px;position:relative;transition:background .1s;border:.5px solid var(--bd);background:var(--sf);font-size:10px;font-weight:600;color:var(--t2);padding:4px;font-family:'JetBrains Mono',monospace}
+.cday:hover{background:var(--s2)}
+.cday.today .cday-num{background:var(--pu);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px}
+.cday.other{color:var(--t3);background:var(--s2)}
+.cday.sel{border-color:var(--pu)}
+.cday-num{margin-bottom:2px}
+.cday-task{font-size:8px;padding:1px 4px;border-radius:3px;margin-bottom:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;font-weight:600}
+/* FINANCE */
+.order-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:.5px solid var(--bd)}
+.order-row:last-of-type{border-bottom:none}
+.order-name{font-size:11px;color:var(--tx);flex:1}
+.order-status{font-size:9px;padding:1px 6px;border-radius:10px;font-weight:700;white-space:nowrap}
+.order-rev{font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--te)}
+.order-exp{font-size:10px;color:var(--co);font-family:'JetBrains Mono',monospace}
+.order-del{background:none;border:none;cursor:pointer;color:var(--t3);font-size:12px;opacity:0}
+.order-row:hover .order-del{opacity:1}
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center}
+.modal-ov.open{display:flex}
+.modal-box{background:var(--sf);border-radius:14px;width:500px;max-width:95vw;max-height:88vh;overflow-y:auto;border:.5px solid var(--bd2);padding:1.4rem}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.modal-title{font-size:14px;font-weight:700;color:var(--tx)}
+.modal-close{background:none;border:none;cursor:pointer;font-size:17px;color:var(--t3);padding:2px 6px}
+.field-row{display:flex;flex-direction:column;gap:4px;margin-bottom:.65rem}
+.field-row label{font-size:11px;font-weight:500;color:var(--t2)}
+.field-row input,.field-row select,.field-row textarea{font-size:12px;font-family:'Inter',sans-serif;background:var(--s2);border:.5px solid var(--bd2);border-radius:var(--rs);color:var(--tx);padding:7px 10px;outline:none;width:100%}
+.field-row textarea{resize:vertical;min-height:60px}
+.field-row input:focus,.field-row select:focus,.field-row textarea:focus{border-color:var(--pu)}
+/* PHASE */
+.phase-track{display:flex;align-items:center;gap:0;margin:.5rem 0}
+.phase-item{flex:1;text-align:center;position:relative}
+.phase-item::before{content:'';position:absolute;top:11px;left:-50%;width:100%;height:2px;background:var(--s3);z-index:0}
+.phase-item:first-child::before{display:none}
+.phase-item.done::before,.phase-item.current::before{background:var(--pu)}
+.phase-dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--s3);background:var(--sf);display:flex;align-items:center;justify-content:center;margin:0 auto 4px;position:relative;z-index:1;transition:all .2s}
+.phase-item.done .phase-dot{background:var(--pu);border-color:var(--pu);color:#fff;font-size:10px}
+.phase-item.current .phase-dot{border-color:var(--pu);background:var(--pl)}
+.phase-item.current .phase-dot::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--pu);display:block}
+.phase-lbl{font-size:9px;color:var(--t3);line-height:1.2;font-weight:500}
+.phase-item.done .phase-lbl,.phase-item.current .phase-lbl{color:var(--pd);font-weight:700}
+</style>
+</head>
+<body>
+
+<aside class="sb">
+  <div class="sb-top">
+    <div class="logo"><div class="logo-dot"></div>Бизнес OS</div>
+    <div class="s-date" id="sDate"></div>
+    <div class="mission-chip" id="missionChip">
+      <div class="mc-lbl">Миссия</div>
+      <div class="mc-txt" id="missionTxt">Стать лидером рынка в своём городе</div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <div class="ng">Главное</div>
+    <div class="ni on" id="nav-dashboard" data-page="dashboard">📊 Дашборд</div>
+    <div class="ni" id="nav-tasks" data-page="tasks">✓ Задачи <span class="ni-bd" id="nb-tasks" style="background:var(--pl);color:var(--pu)"></span></div>
+    <div class="ni" id="nav-calendar" data-page="calendar">📅 Календарь</div>
+    <div class="ng">Финансы</div>
+    <div class="ni" id="nav-finance" data-page="finance">₽ Заказы и деньги</div>
+    <div class="ni" id="nav-distribute" data-page="distribute">≈ Распределение</div>
+    <div class="ng">Стратегия</div>
+    <div class="ni" id="nav-goals" data-page="goals">◎ Цели и этапы</div>
+    <div class="ni" id="nav-mission" data-page="mission">★ Миссия</div>
+  </nav>
+  <div class="sb-bot">
+    <button class="sbb" onclick="toggleTheme()">☀ Тема</button>
+    <button class="sbb" onclick="clearAll()">✕ Сброс</button>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <span class="pg-t" id="pgTitle">Дашборд</span>
+    <div class="tb-r">
+      <span class="badge" id="tbDate"></span>
+      <span class="badge" id="tbRev" style="color:var(--te)">₽0</span>
+      <button class="btn btn-pu" onclick="openModal('task')">+ Задача</button>
+    </div>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="page on" id="p-dashboard">
+      <div class="g4" style="margin-bottom:.8rem">
+        <div class="stat"><div class="st-l">Выручка месяц</div><div class="st-v" id="d-rev" style="color:var(--te)">₽0</div><div class="st-s">все заказы</div></div>
+        <div class="stat"><div class="st-l">Расходы месяц</div><div class="st-v" id="d-exp" style="color:var(--co)">₽0</div><div class="st-s">на заказы</div></div>
+        <div class="stat"><div class="st-l">Прибыль</div><div class="st-v" id="d-profit" style="color:var(--bl)">₽0</div><div class="st-s">чистая</div></div>
+        <div class="stat"><div class="st-l">Задачи</div><div class="st-v" id="d-tasks" style="color:var(--pu)">0/0</div><div class="st-s">выполнено</div></div>
+      </div>
+
+      <div class="sl" style="margin-top:0">Этапы развития бизнеса</div>
+      <div class="card" style="margin-bottom:.75rem"><div class="cb">
+        <div class="phase-track" id="phaseTrack"></div>
+        <div style="font-size:11px;color:var(--t2);margin-top:.5rem" id="phaseDesc"></div>
+      </div></div>
+
+      <div class="g2">
+        <div>
+          <div class="sl">Прогресс главной цели</div>
+          <div class="card"><div class="cb" id="mainGoalCard"></div></div>
+          <div class="sl">Срочные задачи</div>
+          <div class="card"><div class="cb" id="urgentTasks"></div></div>
+        </div>
+        <div>
+          <div class="sl">Последние заказы</div>
+          <div class="card"><div class="cb" id="recentOrders"></div></div>
+          <div class="sl">Свободные деньги</div>
+          <div class="card"><div class="cb" id="freeMoney"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="page" id="p-tasks">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem">
+        <div style="display:flex;gap:5px">
+          <button class="btn-sm on" data-filter="all" id="f-all">Все</button>
+          <button class="btn-sm" data-filter="marketing">Маркетинг</button>
+          <button class="btn-sm" data-filter="operations">Операции</button>
+          <button class="btn-sm" data-filter="finance">Финансы</button>
+          <button class="btn-sm" data-filter="development">Развитие</button>
+          <button class="btn-sm" data-filter="other">Прочее</button>
+        </div>
+        <button class="btn btn-pu" onclick="openModal('task')">+ Задача</button>
+      </div>
+      <div id="tasksList"></div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="page" id="p-calendar">
+      <div class="g2">
+        <div class="card">
+          <div class="ch">
+            <span class="ch-t">Календарь задач</span>
+            <div style="display:flex;align-items:center;gap:3px">
+              <button id="calPrev" style="background:none;border:none;cursor:pointer;color:var(--t2);font-size:15px;width:20px;height:20px">‹</button>
+              <span id="calLbl" style="font-size:10px;font-weight:700;min-width:80px;text-align:center;font-family:'JetBrains Mono',monospace"></span>
+              <button id="calNext" style="background:none;border:none;cursor:pointer;color:var(--t2);font-size:15px;width:20px;height:20px">›</button>
+            </div>
+          </div>
+          <div class="cb">
+            <div class="cgrid" id="calDows" style="margin-bottom:4px"></div>
+            <div class="cgrid" id="calGrid"></div>
+          </div>
+        </div>
+        <div>
+          <div class="sl" style="margin-top:0">Задачи на <span id="selDateLbl">сегодня</span></div>
+          <div id="calDayTasks"></div>
+          <div class="sl">План на месяц</div>
+          <div class="card"><div class="cb" id="monthPlan"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="page" id="p-finance">
+      <div class="g4" style="margin-bottom:.75rem">
+        <div class="stat"><div class="st-l">Выручка</div><div class="st-v" id="f-rev" style="color:var(--te)">₽0</div><div class="st-s">все заказы</div></div>
+        <div class="stat"><div class="st-l">Расходы на заказы</div><div class="st-v" id="f-exp" style="color:var(--co)">₽0</div></div>
+        <div class="stat"><div class="st-l">Прибыль</div><div class="st-v" id="f-profit" style="color:var(--bl)">₽0</div></div>
+        <div class="stat"><div class="st-l">Свободные</div><div class="st-v" id="f-free" style="color:var(--am)">₽0</div><div class="st-s">после расходов</div></div>
+      </div>
+      <div class="g2">
+        <div>
+          <div class="sl" style="margin-top:0">Заказы</div>
+          <div class="card"><div class="cb">
+            <div id="ordersList"></div>
+            <div class="ia" style="margin-top:.45rem">
+              <input id="oName" placeholder="Название заказа">
+              <input id="oRev" type="number" placeholder="₽ выручка" style="flex:.4">
+              <input id="oExp" type="number" placeholder="₽ расходы" style="flex:.4">
+            </div>
+            <div class="ia" style="margin-top:.3rem">
+              <select id="oStatus">
+                <option value="new">🟡 Новый</option>
+                <option value="work">🔵 В работе</option>
+                <option value="done">🟢 Выполнен</option>
+                <option value="paid">✅ Оплачен</option>
+              </select>
+              <button onclick="addOrder()" style="background:var(--te)">+ заказ</button>
+            </div>
+          </div></div>
+        </div>
+        <div>
+          <div class="sl" style="margin-top:0">Куда идут деньги</div>
+          <div class="card"><div class="cb" id="moneyFlow"></div></div>
+          <div class="sl">Постоянные расходы (месяц)</div>
+          <div class="card"><div class="cb">
+            <div id="fixedExpList"></div>
+            <div class="ia" style="margin-top:.35rem">
+              <input id="feTitle" placeholder="Статья расхода">
+              <input id="feAmt" type="number" placeholder="₽" style="flex:.4">
+              <button onclick="addFixedExp()" style="background:var(--co)">+ добавить</button>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISTRIBUTE -->
+    <div class="page" id="p-distribute">
+      <div class="g2">
+        <div>
+          <div class="sl" style="margin-top:0">Калькулятор распределения</div>
+          <div class="card"><div class="cb">
+            <div style="font-size:10px;color:var(--t2);margin-bottom:.35rem">Сумма свободных денег (₽)</div>
+            <input id="distAmt" type="number" placeholder="100000" oninput="calcDist()" style="width:100%;font-size:20px;font-weight:700;background:var(--s2);border:.5px solid var(--bd2);border-radius:var(--rs);color:var(--tx);padding:7px 10px;outline:none;margin-bottom:.5rem;font-family:'JetBrains Mono',monospace">
+            <div id="distResult"></div>
+          </div></div>
+          <div class="sl">Настройка %</div>
+          <div class="card"><div class="cb" id="distSliders"></div></div>
+        </div>
+        <div>
+          <div class="sl" style="margin-top:0">Пример: 100 000₽</div>
+          <div class="card"><div class="cb" id="distExample"></div></div>
+          <div class="sl">Правила</div>
+          <div class="card"><div class="cb">
+            <div style="display:flex;gap:7px;padding:.3rem 0;border-bottom:.5px solid var(--bd)"><div style="width:16px;height:16px;border-radius:50%;background:var(--pl);color:var(--pd);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div><div style="font-size:11px;color:var(--t2);flex:1"><b style="color:var(--tx)">Долги и обязательства</b> — сначала закрывай то что горит</div></div>
+            <div style="display:flex;gap:7px;padding:.3rem 0;border-bottom:.5px solid var(--bd)"><div style="width:16px;height:16px;border-radius:50%;background:var(--pl);color:var(--pd);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div><div style="font-size:11px;color:var(--t2);flex:1"><b style="color:var(--tx)">Подушка и резерв</b> — неприкосновенный фонд</div></div>
+            <div style="display:flex;gap:7px;padding:.3rem 0;border-bottom:.5px solid var(--bd)"><div style="width:16px;height:16px;border-radius:50%;background:var(--pl);color:var(--pd);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div><div style="font-size:11px;color:var(--t2);flex:1"><b style="color:var(--tx)">Маркетинг и рост</b> — инвестируй в привлечение</div></div>
+            <div style="display:flex;gap:7px;padding:.3rem 0"><div style="width:16px;height:16px;border-radius:50%;background:var(--pl);color:var(--pd);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div><div style="font-size:11px;color:var(--t2);flex:1"><b style="color:var(--tx)">Себе</b> — ты тоже часть бизнеса</div></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOALS -->
+    <div class="page" id="p-goals">
+      <div class="sl" style="margin-top:0">Главная цель бизнеса</div>
+      <div id="mainGoalEdit"></div>
+      <div class="sl">Этапы пути</div>
+      <div id="phasesList"></div>
+      <div class="ia" style="margin-top:.4rem">
+        <input id="phaseInp" placeholder="Название этапа...">
+        <input id="phaseDescInp" placeholder="Что значит достичь этого?" style="flex:1.5">
+        <button onclick="addPhase()" style="background:var(--pu)">+ этап</button>
+      </div>
+      <div class="sl">Краткосрочные цели</div>
+      <div id="shortGoalsList"></div>
+      <div class="ia" style="margin-top:.38rem">
+        <input id="sgInp" placeholder="+ цель...">
+        <input id="sgDead" type="date" style="flex:.5">
+        <button onclick="addShortGoal()" style="background:var(--pu)">добавить</button>
+      </div>
+    </div>
+
+    <!-- MISSION -->
+    <div class="page" id="p-mission">
+      <div class="sl" style="margin-top:0">Миссия компании</div>
+      <div class="card" style="margin-bottom:.75rem"><div class="cb">
+        <textarea id="missionEdit" style="width:100%;font-size:14px;font-weight:500;background:none;border:none;color:var(--tx);outline:none;resize:none;min-height:80px;font-family:'Inter',sans-serif;line-height:1.5"></textarea>
+      </div></div>
+      <div class="sl">Ценности компании</div>
+      <div id="valuesList"></div>
+      <div class="ia" style="margin-top:.38rem">
+        <input id="valueInp" placeholder="+ ценность (напр: Честность с клиентом)">
+        <button onclick="addValue()" style="background:var(--pu)">добавить</button>
+      </div>
+      <div class="sl">Целевой клиент</div>
+      <div class="card"><div class="cb">
+        <textarea id="clientEdit" placeholder="Опиши своего идеального клиента..." style="width:100%;font-size:12px;background:none;border:none;color:var(--tx);outline:none;resize:none;min-height:70px;font-family:'Inter',sans-serif;line-height:1.5;color:var(--t2)"></textarea>
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD TASK MODAL -->
+<div class="modal-ov" id="taskModal">
+<div class="modal-box">
+  <div class="modal-head">
+    <span class="modal-title">Новая задача</span>
+    <button class="modal-close" onclick="closeModal('task')">✕</button>
+  </div>
+  <div class="field-row"><label>Название задачи</label><input id="tn" placeholder="Что нужно сделать?"></div>
+  <div class="field-row"><label>Тип / категория</label>
+    <select id="tt">
+      <option value="marketing">📢 Маркетинг</option>
+      <option value="operations">⚙ Операции</option>
+      <option value="finance">₽ Финансы</option>
+      <option value="development">🚀 Развитие</option>
+      <option value="other">📌 Прочее</option>
+    </select>
+  </div>
+  <div class="field-row"><label>Дедлайн</label><input id="td" type="date"></div>
+  <div class="field-row"><label>Приоритет</label>
+    <select id="tp">
+      <option value="high">🔴 Высокий</option>
+      <option value="medium">🟡 Средний</option>
+      <option value="low">🟢 Низкий</option>
+    </select>
+  </div>
+  <div class="field-row"><label>Описание (необязательно)</label><textarea id="tdesc" placeholder="Детали..."></textarea></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:.5rem">
+    <button class="btn-sm" onclick="closeModal('task')">отмена</button>
+    <button class="btn btn-pu" onclick="submitTask()">добавить задачу</button>
+  </div>
+</div>
+</div>
+
+<!-- MISSION MODAL -->
+<div class="modal-ov" id="missionModal">
+<div class="modal-box">
+  <div class="modal-head">
+    <span class="modal-title">Редактировать миссию</span>
+    <button class="modal-close" onclick="closeModal('mission')">✕</button>
+  </div>
+  <div class="field-row"><label>Миссия компании</label><textarea id="missionModalEdit" style="min-height:80px"></textarea></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:.5rem">
+    <button class="btn-sm" onclick="closeModal('mission')">отмена</button>
+    <button class="btn btn-pu" onclick="saveMission()">сохранить</button>
+  </div>
+</div>
+</div>
+
+<script>
+var MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+var MNS=MONTHS.map(function(m){return m.slice(0,3).toUpperCase();});
+var DOWS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+var today=new Date();
+var vy=today.getFullYear(),vm=today.getMonth(),selDay=today.getDate();
+var isDark=false;
+var curPage='dashboard';
+var taskFilter='all';
+
+var TASK_TYPES={marketing:{label:'Маркетинг',col:'#6B63D4',bg:'#EDECFC'},operations:{label:'Операции',col:'#1A9470',bg:'#E0F4ED'},finance:{label:'Финансы',col:'#C8522A',bg:'#FAE9E2'},development:{label:'Развитие',col:'#2F7DD4',bg:'#E3EFFC'},other:{label:'Прочее',col:'#D4920F',bg:'#FBF0D8'}};
+var PRIO={high:{col:'#E24B4A',label:'Высокий'},medium:{col:'#D4920F',label:'Средний'},low:{col:'#1A9470',label:'Низкий'}};
+var ORDER_STATUS={new:{label:'Новый',col:'#D4920F',bg:'#FBF0D8'},work:{label:'В работе',col:'#2F7DD4',bg:'#E3EFFC'},done:{label:'Выполнен',col:'#1A9470',bg:'#E0F4ED'},paid:{label:'Оплачен',col:'#1A9470',bg:'#E0F4ED'}};
+
+var DIST_CATS=[
+  {id:'debt',name:'Долги/обязательства',col:'#C8522A',pct:20},
+  {id:'reserve',name:'Резерв/подушка',col:'#2F7DD4',pct:20},
+  {id:'marketing',name:'Маркетинг и рост',col:'#6B63D4',pct:25},
+  {id:'ops',name:'Операционные',col:'#1A9470',pct:20},
+  {id:'self',name:'Себе',col:'#D4920F',pct:15}
+];
+
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function lv(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+
+var tasks=lv('bos-tasks',[]);
+var orders=lv('bos-orders',[]);
+var fixedExps=lv('bos-fixed',[{id:1,title:'Аренда',amt:15000},{id:2,title:'Реклама',amt:10000}]);
+var phases=lv('bos-phases',[
+  {id:1,name:'Запуск',desc:'Первые продажи, отладка процессов',done:true},
+  {id:2,name:'Рост',desc:'Стабильный поток клиентов',done:false,current:true},
+  {id:3,name:'Масштаб',desc:'Команда и делегирование',done:false},
+  {id:4,name:'Лидер',desc:'Топ-позиция в своём нише',done:false}
+]);
+var shortGoals=lv('bos-sgoals',[]);
+var values=lv('bos-values',[]);
+var mission=lv('bos-mission','Создавать качественный продукт/услугу и делать жизнь клиентов лучше');
+var mainGoal=lv('bos-maingoal',{name:'Выйти на 500 000₽/мес чистой прибыли',target:500000,current:0,deadline:'2025-12-31'});
+var clientDesc=lv('bos-client','');
+
+function pad(n){return String(n).padStart(2,'0');}
+function fmt(n){return '₽'+Math.abs(Math.round(n)).toLocaleString('ru-RU');}
+function uid(){return Date.now()+Math.random().toString(36).slice(2);}
+
+function saveAll(){
+  sv('bos-tasks',tasks);sv('bos-orders',orders);sv('bos-fixed',fixedExps);
+  sv('bos-phases',phases);sv('bos-sgoals',shortGoals);sv('bos-values',values);
+  sv('bos-mission',mission);sv('bos-maingoal',mainGoal);sv('bos-client',clientDesc);
+}
+
+function toggleTheme(){isDark=!isDark;document.body.classList.toggle('dark',isDark);sv('bos-dark',isDark);}
+function clearAll(){if(!confirm('Сбросить все данные бизнеса?'))return;tasks=[];orders=[];fixedExps=[];shortGoals=[];values=[];saveAll();renderPage();}
+
+function initDate(){
+  var ds=['вс','пн','вт','ср','чт','пт','сб'];
+  document.getElementById('sDate').textContent=ds[today.getDay()]+', '+today.getDate()+' '+MONTHS[today.getMonth()].toLowerCase().slice(0,3);
+  document.getElementById('tbDate').textContent=today.getDate()+' '+MONTHS[today.getMonth()].toLowerCase();
+}
+
+function getMonthOrders(){return orders.filter(function(o){var d=new Date(o.ts);return d.getMonth()===today.getMonth()&&d.getFullYear()===today.getFullYear();});}
+function getTotalRev(){return orders.reduce(function(s,o){return s+o.rev;},0);}
+function getTotalExp(){return orders.reduce(function(s,o){return s+o.exp;},0)+fixedExps.reduce(function(s,e){return s+e.amt;},0);}
+function getProfit(){return getTotalRev()-getTotalExp();}
+function getMonthRev(){return getMonthOrders().reduce(function(s,o){return s+o.rev;},0);}
+function getMonthExp(){return getMonthOrders().reduce(function(s,o){return s+o.exp;},0)+fixedExps.reduce(function(s,e){return s+e.amt;},0);}
+function getMonthProfit(){return getMonthRev()-getMonthExp();}
+
+function updTopBadge(){
+  var el=document.getElementById('tbRev');
+  var p=getMonthProfit();
+  el.textContent=(p>=0?'+':'')+fmt(p);
+  el.style.color=p>=0?'var(--te)':'var(--co)';
+}
+
+function goPage(pg){
+  curPage=pg;
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('on');});
+  var pEl=document.getElementById('p-'+pg);if(pEl)pEl.classList.add('on');
+  var ni=document.getElementById('nav-'+pg);if(ni)ni.classList.add('on');
+  var titles={dashboard:'Дашборд',tasks:'Задачи',calendar:'Календарь задач',finance:'Заказы и деньги',distribute:'Распределение прибыли',goals:'Цели и этапы',mission:'Миссия компании'};
+  document.getElementById('pgTitle').textContent=titles[pg]||pg;
+  renderPage();
+}
+
+function renderPage(){
+  if(curPage==='dashboard')renderDashboard();
+  else if(curPage==='tasks')renderTasks();
+  else if(curPage==='calendar')renderCalendar();
+  else if(curPage==='finance')renderFinance();
+  else if(curPage==='distribute'){renderDistSliders();calcDist();}
+  else if(curPage==='goals')renderGoals();
+  else if(curPage==='mission')renderMission();
+  updTopBadge();
+  updateNbTasks();
+}
+
+function updateNbTasks(){
+  var open=tasks.filter(function(t){return !t.done;}).length;
+  var nb=document.getElementById('nb-tasks');
+  if(nb)nb.textContent=open||'';
+}
+
+// DASHBOARD
+function renderDashboard(){
+  var mr=getMonthRev(),me=getMonthExp(),mp=getMonthProfit();
+  var done=tasks.filter(function(t){return t.done;}).length;
+  document.getElementById('d-rev').textContent=fmt(mr);
+  document.getElementById('d-exp').textContent=fmt(me);
+  document.getElementById('d-profit').textContent=fmt(mp);
+  document.getElementById('d-profit').style.color=mp>=0?'var(--bl)':'var(--co)';
+  document.getElementById('d-tasks').textContent=done+'/'+tasks.length;
+
+  // Phase track
+  var pt=document.getElementById('phaseTrack');
+  pt.innerHTML=phases.map(function(p){
+    var cls=p.done?'done':p.current?'current':'';
+    return '<div class="phase-item '+cls+'"><div class="phase-dot">'+(p.done?'✓':'')+'</div><div class="phase-lbl">'+p.name+'</div></div>';
+  }).join('');
+  var curPhase=phases.find(function(p){return p.current;})||phases.find(function(p){return p.done;});
+  document.getElementById('phaseDesc').innerHTML=curPhase?'<b>Текущий этап:</b> '+curPhase.name+' — '+curPhase.desc:'Настрой этапы в разделе Цели';
+
+  // Main goal
+  var mg=mainGoal;
+  var pct=mg.target>0?Math.min(100,Math.round(mg.current/mg.target*100)):0;
+  document.getElementById('mainGoalCard').innerHTML=
+    '<div style="font-size:12px;font-weight:500;color:var(--tx);margin-bottom:.35rem">'+mg.name+'</div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:.2rem"><span>'+fmt(mg.current)+'</span><span>'+fmt(mg.target)+'</span></div>'+
+    '<div class="pbar"><div class="pfill" style="width:'+pct+'%;background:var(--pu)"></div></div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t2);margin-top:.2rem"><span>'+pct+'% выполнено</span><span>дедлайн: '+mg.deadline+'</span></div>'+
+    '<div class="ia" style="margin-top:.4rem"><input id="mgCurrent" type="number" placeholder="Текущий результат ₽" value="'+mg.current+'"><button onclick="updateMgCurrent()" style="background:var(--pu)">обновить</button></div>';
+
+  // Urgent tasks
+  var now=new Date();
+  var urgent=tasks.filter(function(t){return !t.done&&t.deadline;}).sort(function(a,b){return new Date(a.deadline)-new Date(b.deadline);}).slice(0,4);
+  document.getElementById('urgentTasks').innerHTML=urgent.length?urgent.map(function(t){
+    var dl=new Date(t.deadline);var diff=Math.ceil((dl-now)/86400000);
+    var dlCls=diff<0?'overdue':diff<=3?'soon':'';
+    var tp=TASK_TYPES[t.type]||TASK_TYPES.other;
+    return '<div style="display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:.5px solid var(--bd)">'+
+      '<div class="prio-dot" style="background:'+PRIO[t.priority||\'medium\'].col+'"></div>'+
+      '<span style="font-size:11px;color:var(--tx);flex:1">'+t.name+'</span>'+
+      '<span class="tag" style="background:'+tp.bg+';color:'+tp.col+'">'+tp.label+'</span>'+
+      '<span class="deadline '+dlCls+'">'+(diff<0?'просрочено':diff===0?'сегодня':diff+'д')+'</span></div>';
+  }).join(''):'<div style="font-size:11px;color:var(--t3)">Нет срочных задач 🎉</div>';
+
+  // Recent orders
+  var ro=orders.slice(-5).reverse();
+  document.getElementById('recentOrders').innerHTML=ro.length?ro.map(function(o){
+    var st=ORDER_STATUS[o.status]||ORDER_STATUS.new;
+    return '<div class="order-row"><span class="order-name">'+o.name+'</span><span class="order-status" style="background:'+st.bg+';color:'+st.col+'">'+st.label+'</span><span class="order-rev">+'+fmt(o.rev)+'</span></div>';
+  }).join(''):'<div style="font-size:11px;color:var(--t3)">Нет заказов — добавь в разделе Финансы</div>';
+
+  // Free money
+  var free=getMonthProfit();
+  var html='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem"><span style="font-size:12px;color:var(--t2)">Свободные деньги</span><span style="font-size:16px;font-weight:700;font-family:\'JetBrains Mono\',monospace;color:'+(free>=0?'var(--te)':'var(--co)')+'">'+fmt(free)+'</span></div>';
+  if(free>0){DIST_CATS.forEach(function(c){var amt=Math.round(free*c.pct/100);html+='<div style="display:flex;justify-content:space-between;font-size:10px;padding:2px 0"><span style="color:var(--t2)">'+c.name+'</span><span style="font-weight:600;color:'+c.col+'">'+fmt(amt)+'</span></div>';});}
+  document.getElementById('freeMoney').innerHTML=html;
+}
+
+function updateMgCurrent(){
+  var v=parseFloat(document.getElementById('mgCurrent').value)||0;
+  mainGoal.current=v;saveAll();renderDashboard();
+}
+
+// TASKS
+function renderTasks(){
+  var filtered=taskFilter==='all'?tasks:tasks.filter(function(t){return t.type===taskFilter;});
+  filtered.sort(function(a,b){if(a.done!==b.done)return a.done?1:-1;var pa=['high','medium','low'];return pa.indexOf(a.priority)-pa.indexOf(b.priority);});
+  document.getElementById('tasksList').innerHTML=filtered.length?filtered.map(function(t){return renderTaskCard(t);}).join(''):'<div style="font-size:12px;color:var(--t3);padding:1rem 0;text-align:center">Нет задач — нажми "+ Задача" чтобы добавить</div>';
+}
+
+function renderTaskCard(t){
+  var tp=TASK_TYPES[t.type]||TASK_TYPES.other;
+  var pr=PRIO[t.priority||'medium'];
+  var dl='';
+  if(t.deadline){var now=new Date();var dlDate=new Date(t.deadline);var diff=Math.ceil((dlDate-now)/86400000);dl=diff<0?'overdue':diff<=3?'soon':'';}
+  var done=t.subs?t.subs.filter(function(s){return s.done;}).length:0;
+  var total=t.subs?t.subs.length:0;
+  var pct=total>0?Math.round(done/total*100):(t.done?100:0);
+  return '<div class="task-card" id="tc_'+t.id+'">'+
+    '<div class="task-head" onclick="toggleTaskBody(\''+t.id+'\')">'+
+    '<div class="tcb'+(t.done?' on':'')+'" style="--ac:'+tp.col+'" onclick="event.stopPropagation();toggleTask(\''+t.id+'\')"></div>'+
+    '<div class="task-info">'+
+    '<div class="task-name'+(t.done?' done':'')+'">'+t.name+'</div>'+
+    '<div class="task-meta">'+
+    '<span class="tag" style="background:'+tp.bg+';color:'+tp.col+'">'+tp.label+'</span>'+
+    '<span class="prio-dot" style="background:'+pr.col+'" title="'+pr.label+'"></span>'+
+    (t.deadline?'<span class="deadline '+dl+'">'+t.deadline+'</span>':'')+
+    (total>0?'<span style="font-size:9px;color:var(--t3)">'+done+'/'+total+' подзадач</span>':'')+
+    '</div>'+
+    (total>0?'<div class="pbar" style="margin-top:4px"><div class="pfill" style="width:'+pct+'%;background:'+tp.col+'"></div></div>':'')+
+    '</div>'+
+    '<span class="task-pct">'+pct+'%</span>'+
+    '</div>'+
+    '<div class="task-body" id="tb_'+t.id+'">'+
+    (t.desc?'<div style="font-size:11px;color:var(--t2);margin-bottom:.45rem;line-height:1.5">'+t.desc+'</div>':'')+
+    '<div style="font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem">Подзадачи</div>'+
+    (t.subs&&t.subs.length?t.subs.map(function(s,si){return '<div class="subtask-row"><div class="tcb'+(s.done?' on':'')+'" style="--ac:'+tp.col+';width:11px;height:11px" onclick="toggleSub(\''+t.id+'\','+si+')"></div><span style="font-size:11px;color:'+(s.done?'var(--t3)':'var(--tx)')+';'+(s.done?'text-decoration:line-through;':'')+';flex:1">'+s.name+'</span><button class="st-del" onclick="delSub(\''+t.id+'\','+si+')">×</button></div>';}).join(''):'')+
+    '<div class="ia" style="margin-top:.3rem"><input placeholder="+ добавить подзадачу..." id="si_'+t.id+'"><button onclick="addSub(\''+t.id+'\')" style="background:'+tp.col+';font-size:10px;padding:4px 9px">добавить</button></div>'+
+    '<div style="display:flex;gap:5px;margin-top:.5rem;justify-content:flex-end">'+
+    '<button class="btn-sm" onclick="editTask(\''+t.id+'\')">✏ изменить</button>'+
+    '<button class="btn-danger" onclick="deleteTask(\''+t.id+'\')">удалить</button>'+
+    '</div>'+
+    '</div>'+
+    '</div>';
+}
+
+function toggleTask(id){var t=tasks.find(function(x){return x.id===id;});if(!t)return;t.done=!t.done;saveAll();renderTasks();updateNbTasks();if(curPage==='dashboard')renderDashboard();}
+function toggleTaskBody(id){var el=document.getElementById('tb_'+id);if(el)el.classList.toggle('open');}
+function toggleSub(tid,si){var t=tasks.find(function(x){return x.id===tid;});if(!t||!t.subs)return;t.subs[si].done=!t.subs[si].done;saveAll();renderTasks();}
+function delSub(tid,si){var t=tasks.find(function(x){return x.id===tid;});if(!t||!t.subs)return;t.subs.splice(si,1);saveAll();renderTasks();}
+function addSub(tid){var inp=document.getElementById('si_'+tid);if(!inp||!inp.value.trim())return;var t=tasks.find(function(x){return x.id===tid;});if(!t)return;if(!t.subs)t.subs=[];t.subs.push({name:inp.value.trim(),done:false});inp.value='';saveAll();renderTasks();}
+function deleteTask(id){if(!confirm('Удалить задачу?'))return;tasks=tasks.filter(function(t){return t.id!==id;});saveAll();renderTasks();updateNbTasks();}
+function editTask(id){var t=tasks.find(function(x){return x.id===id;});if(!t)return;document.getElementById('tn').value=t.name;document.getElementById('tt').value=t.type;document.getElementById('td').value=t.deadline||'';document.getElementById('tp').value=t.priority||'medium';document.getElementById('tdesc').value=t.desc||'';openModal('task');window._editTaskId=id;}
+
+function openModal(type){document.getElementById(type+'Modal').classList.add('open');}
+function closeModal(type){document.getElementById(type+'Modal').classList.remove('open');window._editTaskId=null;}
+
+function submitTask(){
+  var name=document.getElementById('tn').value.trim();if(!name)return;
+  var id=window._editTaskId;
+  if(id){
+    var t=tasks.find(function(x){return x.id===id;});
+    if(t){t.name=name;t.type=document.getElementById('tt').value;t.deadline=document.getElementById('td').value;t.priority=document.getElementById('tp').value;t.desc=document.getElementById('tdesc').value;}
+  }else{
+    tasks.push({id:uid(),name:name,type:document.getElementById('tt').value,deadline:document.getElementById('td').value,priority:document.getElementById('tp').value,desc:document.getElementById('tdesc').value,done:false,subs:[]});
+  }
+  document.getElementById('tn').value='';document.getElementById('td').value='';document.getElementById('tdesc').value='';
+  closeModal('task');saveAll();
+  if(curPage==='tasks')renderTasks();
+  else if(curPage==='dashboard')renderDashboard();
+  updateNbTasks();
+}
+
+// CALENDAR
+function renderCalendar(){
+  var fd=new Date(vy,vm,1).getDay();var off=fd===0?6:fd-1;
+  var dim=new Date(vy,vm+1,0).getDate();var pd=new Date(vy,vm,0).getDate();
+  document.getElementById('calLbl').textContent=MNS[vm]+' '+vy;
+  document.getElementById('calDows').innerHTML=DOWS.map(function(d){return '<div class="cdow">'+d+'</div>';}).join('');
+  var cells='';
+  for(var i=0;i<off;i++)cells+='<div class="cday other"><div class="cday-num">'+(pd-off+1+i)+'</div></div>';
+  for(var dd=1;dd<=dim;dd++){
+    var iT=dd===today.getDate()&&vm===today.getMonth()&&vy===today.getFullYear();
+    var iS=dd===selDay;
+    var dateStr=vy+'-'+pad(vm)+'-'+pad(dd);
+    var dayTasks=tasks.filter(function(t){return t.deadline===dateStr;});
+    var cells2='<div class="cday-num">'+dd+'</div>';
+    dayTasks.slice(0,3).forEach(function(t){var tp=TASK_TYPES[t.type]||TASK_TYPES.other;cells2+='<div class="cday-task" style="background:'+tp.bg+';color:'+tp.col+'" title="'+t.name+'">'+t.name.slice(0,12)+'</div>';});
+    cells+='<div class="cday'+(iT?' today':'')+(iS?' sel':'')+'" onclick="selCalDay('+dd+')">'+cells2+'</div>';
+  }
+  var rem=(off+dim)%7===0?0:7-(off+dim)%7;
+  for(var j=1;j<=rem;j++)cells+='<div class="cday other"><div class="cday-num">'+j+'</div></div>';
+  document.getElementById('calGrid').innerHTML=cells;
+
+  var selDateStr=vy+'-'+pad(vm)+'-'+pad(selDay);
+  document.getElementById('selDateLbl').textContent=selDay+' '+MONTHS[vm].toLowerCase();
+  var selTasks=tasks.filter(function(t){return t.deadline===selDateStr;});
+  document.getElementById('calDayTasks').innerHTML=selTasks.length?selTasks.map(function(t){
+    var tp=TASK_TYPES[t.type]||TASK_TYPES.other;
+    var pr=PRIO[t.priority||'medium'];
+    return '<div class="task-card" style="margin-bottom:.38rem"><div style="display:flex;align-items:center;gap:7px;padding:.5rem .8rem">'+
+      '<div class="tcb'+(t.done?' on':'')+'" style="--ac:'+tp.col+'" onclick="toggleTask(\''+t.id+'\');renderCalendar()"></div>'+
+      '<span style="font-size:11px;flex:1;color:'+(t.done?'var(--t3)':'var(--tx)')+';'+(t.done?'text-decoration:line-through;':'')+'">'+t.name+'</span>'+
+      '<span class="tag" style="background:'+tp.bg+';color:'+tp.col+'">'+tp.label+'</span>'+
+      '<div class="prio-dot" style="background:'+pr.col+'"></div>'+
+      '</div></div>';
+  }).join(''):'<div style="font-size:11px;color:var(--t3);padding:.5rem 0">Нет задач на этот день</div>';
+
+  // Month plan
+  var allThisMonth=tasks.filter(function(t){if(!t.deadline)return false;var d=new Date(t.deadline);return d.getMonth()===vm&&d.getFullYear()===vy;}).sort(function(a,b){return new Date(a.deadline)-new Date(b.deadline);});
+  document.getElementById('monthPlan').innerHTML=allThisMonth.length?allThisMonth.map(function(t){
+    var tp=TASK_TYPES[t.type]||TASK_TYPES.other;var d=new Date(t.deadline);
+    return '<div style="display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:.5px solid var(--bd)">'+
+      '<span style="font-size:9px;font-family:\'JetBrains Mono\',monospace;color:var(--t3);min-width:22px">'+d.getDate()+'</span>'+
+      '<div class="prio-dot" style="background:'+PRIO[t.priority||\'medium\'].col+'"></div>'+
+      '<span class="tag" style="background:'+tp.bg+';color:'+tp.col+'">'+tp.label+'</span>'+
+      '<span style="font-size:11px;color:'+(t.done?'var(--t3)':'var(--tx)')+';flex:1;'+(t.done?'text-decoration:line-through;':'')+'">'+t.name+'</span>'+
+      '</div>';
+  }).join(''):'<div style="font-size:11px;color:var(--t3)">Задач на этот месяц нет</div>';
+}
+
+function selCalDay(d){selDay=d;renderCalendar();}
+document.getElementById('calPrev').addEventListener('click',function(){vm--;if(vm<0){vm=11;vy--;}selDay=1;renderCalendar();});
+document.getElementById('calNext').addEventListener('click',function(){vm++;if(vm>11){vm=0;vy++;}selDay=1;renderCalendar();});
+
+// FINANCE
+function renderFinance(){
+  var mr=getMonthRev(),me=getMonthExp(),mp=getMonthProfit();
+  document.getElementById('f-rev').textContent=fmt(mr);
+  document.getElementById('f-exp').textContent=fmt(me);
+  document.getElementById('f-profit').textContent=fmt(mp);document.getElementById('f-profit').style.color=mp>=0?'var(--bl)':'var(--co)';
+  var freeAmt=mp-fixedExps.reduce(function(s,e){return s+e.amt;},0);
+  document.getElementById('f-free').textContent=fmt(Math.max(0,freeAmt));
+
+  document.getElementById('ordersList').innerHTML=orders.length?[...orders].reverse().map(function(o,i){
+    var st=ORDER_STATUS[o.status]||ORDER_STATUS.new;var idx=orders.length-1-i;
+    return '<div class="order-row">'+
+      '<span class="order-name">'+o.name+'</span>'+
+      '<select onchange="changeOrderStatus('+idx+',this.value)" style="font-size:9px;padding:2px 5px;background:'+st.bg+';color:'+st.col+';border:.5px solid '+st.col+';border-radius:20px;outline:none;cursor:pointer;font-family:\'Inter\',sans-serif">'+
+      Object.keys(ORDER_STATUS).map(function(k){return '<option value="'+k+'"'+(o.status===k?' selected':'')+'>'+ORDER_STATUS[k].label+'</option>';}).join('')+
+      '</select>'+
+      '<span class="order-rev">+'+fmt(o.rev)+'</span>'+
+      '<span class="order-exp">-'+fmt(o.exp)+'</span>'+
+      '<button class="order-del" onclick="deleteOrder('+idx+')">×</button>'+
+      '</div>';
+  }).join(''):'<div style="font-size:11px;color:var(--t3)">Нет заказов</div>';
+
+  var totalRev=getTotalRev(),totalExp=orders.reduce(function(s,o){return s+o.exp;},0);
+  document.getElementById('moneyFlow').innerHTML=
+    '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:.5px solid var(--bd)"><span style="font-size:11px;color:var(--t2)">Выручка (все заказы)</span><span style="font-size:12px;font-weight:700;color:var(--te);font-family:\'JetBrains Mono\',monospace">'+fmt(totalRev)+'</span></div>'+
+    '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:.5px solid var(--bd)"><span style="font-size:11px;color:var(--t2)">Расходы на заказы</span><span style="font-size:12px;font-weight:700;color:var(--co);font-family:\'JetBrains Mono\',monospace">-'+fmt(totalExp)+'</span></div>'+
+    '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:.5px solid var(--bd)"><span style="font-size:11px;color:var(--t2)">Постоянные расходы</span><span style="font-size:12px;font-weight:700;color:var(--co);font-family:\'JetBrains Mono\',monospace">-'+fmt(fixedExps.reduce(function(s,e){return s+e.amt;},0))+'</span></div>'+
+    '<div style="display:flex;justify-content:space-between;padding:5px 0"><span style="font-size:12px;font-weight:700;color:var(--tx)">Прибыль</span><span style="font-size:14px;font-weight:700;color:'+(getProfit()>=0?'var(--te)':'var(--co)')+';font-family:\'JetBrains Mono\',monospace">'+fmt(getProfit())+'</span></div>';
+
+  document.getElementById('fixedExpList').innerHTML=fixedExps.length?fixedExps.map(function(e,i){
+    return '<div style="display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:.5px solid var(--bd)">'+
+      '<span style="font-size:11px;flex:1;color:var(--tx)">'+e.title+'</span>'+
+      '<span style="font-size:11px;font-weight:700;font-family:\'JetBrains Mono\',monospace;color:var(--co)">-'+fmt(e.amt)+'</span>'+
+      '<button class="st-del" style="opacity:1" onclick="delFixed('+i+')">×</button></div>';
+  }).join(''):'';
+}
+
+function addOrder(){
+  var name=document.getElementById('oName').value.trim();if(!name)return;
+  var rev=parseFloat(document.getElementById('oRev').value)||0;
+  var exp=parseFloat(document.getElementById('oExp').value)||0;
+  var status=document.getElementById('oStatus').value;
+  orders.push({id:uid(),name:name,rev:rev,exp:exp,status:status,ts:Date.now()});
+  document.getElementById('oName').value='';document.getElementById('oRev').value='';document.getElementById('oExp').value='';
+  saveAll();renderFinance();updTopBadge();
+}
+function changeOrderStatus(idx,val){if(orders[idx])orders[idx].status=val;saveAll();}
+function deleteOrder(idx){if(!confirm('Удалить заказ?'))return;orders.splice(idx,1);saveAll();renderFinance();updTopBadge();}
+function addFixedExp(){var t=document.getElementById('feTitle').value.trim();var a=parseFloat(document.getElementById('feAmt').value)||0;if(!t||!a)return;fixedExps.push({id:uid(),title:t,amt:a});document.getElementById('feTitle').value='';document.getElementById('feAmt').value='';saveAll();renderFinance();}
+function delFixed(i){fixedExps.splice(i,1);saveAll();renderFinance();}
+
+// DISTRIBUTE
+function renderDistSliders(){
+  document.getElementById('distSliders').innerHTML=DIST_CATS.map(function(c){
+    return '<div style="display:flex;align-items:center;gap:5px;margin-bottom:.38rem">'+
+      '<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:'+c.col+';flex-shrink:0"></span>'+
+      '<span style="font-size:10px;color:var(--t2);min-width:130px">'+c.name+'</span>'+
+      '<input type="range" min="0" max="60" step="1" value="'+c.pct+'" data-id="'+c.id+'" oninput="updDistPct(\''+c.id+'\',this.value)" style="flex:1">'+
+      '<span id="dp_'+c.id+'" style="font-size:10px;font-weight:700;min-width:24px;color:'+c.col+'">'+c.pct+'%</span></div>';
+  }).join('');
+  document.getElementById('distExample').innerHTML=DIST_CATS.map(function(c){
+    return '<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:.5px solid var(--bd)">'+
+      '<div style="display:flex;align-items:center;gap:5px"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:'+c.col+'"></span><span style="font-size:11px;color:var(--tx)">'+c.name+'</span></div>'+
+      '<div><span style="font-size:12px;font-weight:700;font-family:\'JetBrains Mono\',monospace;color:'+c.col+'">'+fmt(100000*c.pct/100)+'</span><span style="font-size:9px;color:var(--t3);margin-left:3px">'+c.pct+'%</span></div></div>';
+  }).join('');
+}
+function updDistPct(id,v){var c=DIST_CATS.find(function(x){return x.id===id;});if(!c)return;c.pct=parseInt(v);var el=document.getElementById('dp_'+id);if(el)el.textContent=v+'%';calcDist();}
+function calcDist(){
+  var amt=parseFloat(document.getElementById('distAmt').value)||0;
+  document.getElementById('distResult').innerHTML=DIST_CATS.map(function(c){
+    return '<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:.5px solid var(--bd)">'+
+      '<div style="display:flex;align-items:center;gap:5px"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:'+c.col+'"></span><span style="font-size:11px;color:var(--tx)">'+c.name+'</span></div>'+
+      '<div style="display:flex;align-items:center;gap:6px"><div style="width:40px;height:3px;background:var(--s2);border-radius:2px;overflow:hidden"><div style="width:'+c.pct+'%;height:100%;background:'+c.col+'"></div></div><span style="font-size:12px;font-weight:700;font-family:\'JetBrains Mono\',monospace;color:'+c.col+'">'+fmt(amt*c.pct/100)+'</span></div></div>';
+  }).join('');
+}
+
+// GOALS
+function renderGoals(){
+  var mg=mainGoal;
+  var pct=mg.target>0?Math.min(100,Math.round(mg.current/mg.target*100)):0;
+  document.getElementById('mainGoalEdit').innerHTML=
+    '<div class="card" style="margin-bottom:.55rem"><div class="cb">'+
+    '<div class="ia" style="margin-top:0"><input id="mg-name" value="'+mg.name+'" placeholder="Главная цель"><input id="mg-target" type="number" value="'+mg.target+'" placeholder="₽ цель" style="flex:.45"></div>'+
+    '<div class="ia" style="margin-top:.3rem"><input id="mg-deadline" type="date" value="'+mg.deadline+'"><button onclick="saveMainGoal()" style="background:var(--pu)">сохранить</button></div>'+
+    '<div class="pbar" style="margin-top:.45rem"><div class="pfill" style="width:'+pct+'%;background:var(--pu)"></div></div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:.15rem"><span>'+pct+'% — текущий: '+fmt(mg.current)+'</span><span>цель: '+fmt(mg.target)+'</span></div>'+
+    '</div></div>';
+
+  document.getElementById('phasesList').innerHTML=phases.map(function(p,i){
+    return '<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--sf);border:.5px solid var(--bd);border-radius:var(--rs);margin-bottom:.35rem">'+
+      '<div style="width:20px;height:20px;border-radius:50%;border:2px solid '+(p.done?'var(--pu)':p.current?'var(--pu)':'var(--s3)')+';background:'+(p.done?'var(--pu)':p.current?'var(--pl)':'var(--sf)')+';display:flex;align-items:center;justify-content:center;font-size:10px;color:'+(p.done?'#fff':'var(--t3)')+';flex-shrink:0">'+(p.done?'✓':'')+'</div>'+
+      '<div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--tx)">'+p.name+'</div><div style="font-size:10px;color:var(--t3)">'+p.desc+'</div></div>'+
+      '<button class="btn-sm" onclick="setCurrentPhase('+i+')" style="font-size:9px">'+(p.current?'▶ Текущий':'Перейти')+'</button>'+
+      '<button class="btn-sm" onclick="togglePhaseDone('+i+')" style="font-size:9px">'+(p.done?'↺ Отменить':'✓ Готово')+'</button>'+
+      '<button class="st-del" style="opacity:1" onclick="deletePhase('+i+')">×</button>'+
+      '</div>';
+  }).join('');
+
+  document.getElementById('shortGoalsList').innerHTML=shortGoals.map(function(g,i){
+    var colors=['#6B63D4','#1A9470','#C8522A','#2F7DD4','#D4920F'];
+    var col=colors[i%colors.length];
+    return '<div style="display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--sf);border:.5px solid var(--bd);border-radius:var(--rs);margin-bottom:.32rem">'+
+      '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+col+';flex-shrink:0"></span>'+
+      '<span style="font-size:12px;color:var(--tx);flex:1">'+g.name+'</span>'+
+      '<span style="font-size:10px;color:var(--t3);font-family:\'JetBrains Mono\',monospace">'+g.deadline+'</span>'+
+      '<button class="st-del" style="opacity:1" onclick="delShortGoal('+i+')">×</button>'+
+      '</div>';
+  }).join('');
+}
+
+function saveMainGoal(){mainGoal.name=document.getElementById('mg-name').value.trim()||mainGoal.name;mainGoal.target=parseFloat(document.getElementById('mg-target').value)||mainGoal.target;mainGoal.deadline=document.getElementById('mg-deadline').value||mainGoal.deadline;saveAll();renderGoals();document.getElementById('missionTxt').textContent=mainGoal.name;}
+function setCurrentPhase(i){phases.forEach(function(p,j){p.current=j===i;});saveAll();renderGoals();}
+function togglePhaseDone(i){phases[i].done=!phases[i].done;saveAll();renderGoals();}
+function deletePhase(i){phases.splice(i,1);saveAll();renderGoals();}
+function addPhase(){var n=document.getElementById('phaseInp').value.trim();var d=document.getElementById('phaseDescInp').value.trim();if(!n)return;phases.push({id:uid(),name:n,desc:d||'',done:false,current:false});document.getElementById('phaseInp').value='';document.getElementById('phaseDescInp').value='';saveAll();renderGoals();}
+function addShortGoal(){var n=document.getElementById('sgInp').value.trim();var d=document.getElementById('sgDead').value;if(!n)return;shortGoals.push({name:n,deadline:d||'—'});document.getElementById('sgInp').value='';document.getElementById('sgDead').value='';saveAll();renderGoals();}
+function delShortGoal(i){shortGoals.splice(i,1);saveAll();renderGoals();}
+
+// MISSION
+function renderMission(){
+  document.getElementById('missionEdit').value=mission;
+  document.getElementById('clientEdit').value=clientDesc;
+  document.getElementById('valuesList').innerHTML=values.map(function(v,i){
+    return '<div style="display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--sf);border:.5px solid var(--bd);border-radius:var(--rs);margin-bottom:.32rem">'+
+      '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pu);flex-shrink:0"></span>'+
+      '<span style="font-size:12px;color:var(--tx);flex:1">'+v+'</span>'+
+      '<button class="st-del" style="opacity:1" onclick="delValue('+i+')">×</button>'+
+      '</div>';
+  }).join('');
+}
+function addValue(){var v=document.getElementById('valueInp').value.trim();if(!v)return;values.push(v);document.getElementById('valueInp').value='';saveAll();renderMission();}
+function delValue(i){values.splice(i,1);saveAll();renderMission();}
+document.getElementById('missionEdit').addEventListener('input',function(){mission=this.value;document.getElementById('missionTxt').textContent=mission;saveAll();});
+document.getElementById('clientEdit').addEventListener('input',function(){clientDesc=this.value;saveAll();});
+
+function openModal(type){document.getElementById(type+'Modal').classList.add('open');}
+function closeModal(type){document.getElementById(type+'Modal').classList.remove('open');window._editTaskId=null;}
+document.getElementById('missionChip').addEventListener('click',function(){document.getElementById('missionModalEdit').value=mission;openModal('mission');});
+function saveMission(){mission=document.getElementById('missionModalEdit').value;document.getElementById('missionTxt').textContent=mission;closeModal('mission');saveAll();if(curPage==='mission')renderMission();}
+document.getElementById('taskModal').addEventListener('click',function(e){if(e.target===this)closeModal('task');});
+document.getElementById('missionModal').addEventListener('click',function(e){if(e.target===this)closeModal('mission');});
+
+// NAVIGATION
+document.addEventListener('click',function(e){
+  var ni=e.target.closest('.ni');if(ni&&ni.dataset.page){goPage(ni.dataset.page);return;}
+  var fb=e.target.closest('[data-filter]');if(fb&&fb.dataset.filter){
+    taskFilter=fb.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(function(b){b.classList.toggle('on',b.dataset.filter===taskFilter);});
+    renderTasks();return;
+  }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){
+    if(e.target.id==='oName'||e.target.id==='oRev'||e.target.id==='oExp')addOrder();
+    if(e.target.id==='feTitle'||e.target.id==='feAmt')addFixedExp();
+    if(e.target.id==='phaseInp'||e.target.id==='phaseDescInp')addPhase();
+    if(e.target.id==='sgInp')addShortGoal();
+    if(e.target.id==='valueInp')addValue();
+    if(e.target.id==='tn'||e.target.id==='tdesc'){}
+    if(e.target.classList.contains('task-inp')){var bid=e.target.dataset.bid;if(bid)addSub(bid);}
+  }
+});
+
+// INIT
+if(lv('bos-dark',false)){isDark=true;document.body.classList.add('dark');}
+initDate();
+renderDashboard();
+updateNbTasks();
+</script>
+</body>
+</html>
